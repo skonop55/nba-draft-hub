@@ -1,0 +1,149 @@
+{
+  "_readme": "Update this file when trades happen. 'own' = picks this team holds, 'owe' = picks sent away, 'incoming' = picks arriving from others.",
+  "_last_updated": "2025-04-15",
+  "WAS": {
+    "own": ["2026 1st (own)", "2026 2nd (own)"],
+    "owe": [],
+    "incoming": ["2026 1st from PHI (top-10 protected)", "2026 2nd from BKN"]
+  },
+  "DET": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 2nd to LAL"],
+    "incoming": ["2026 1st from OKC (swap rights)"]
+  },
+  "CHA": {
+    "own": ["2026 1st (own)", "2026 2nd (own)"],
+    "owe": ["2026 1st to SAS (top-14 protected)"],
+    "incoming": ["2026 2nd from MIA"]
+  },
+  "POR": {
+    "own": ["2026 1st (own)"],
+    "owe": [],
+    "incoming": ["2026 1st from NOP (if lottery pick)", "2026 2nd from GSW"]
+  },
+  "BKN": {
+    "own": ["2026 2nd (own)"],
+    "owe": ["2026 1st to PHX (unprotected)", "2026 2nd to WAS"],
+    "incoming": []
+  },
+  "NOP": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 1st to POR (if lottery)"],
+    "incoming": ["2026 2nd from UTA"]
+  },
+  "SAC": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 2nd to LAL"],
+    "incoming": []
+  },
+  "SAS": {
+    "own": ["2026 1st (own)", "2026 2nd (own)"],
+    "owe": [],
+    "incoming": ["2026 1st from CHA (top-14 protected)"]
+  },
+  "UTA": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 2nd to NOP"],
+    "incoming": ["2026 2nd from OKC", "2026 1st from MIN (top-10 protected)"]
+  },
+  "TOR": {
+    "own": ["2026 1st (own)", "2026 2nd (own)"],
+    "owe": [],
+    "incoming": ["2026 2nd from PHI"]
+  },
+  "CHI": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 2nd to BOS"],
+    "incoming": ["2026 2nd from WAS (via ATL)"]
+  },
+  "OKC": {
+    "own": [],
+    "owe": ["2026 1st to DET (swap rights)", "2026 2nd to UTA"],
+    "incoming": ["2026 1st (own — held for swap)"]
+  },
+  "ATL": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 1st to BOS (top-4 protected)"],
+    "incoming": []
+  },
+  "MEM": {
+    "own": ["2026 1st (own)"],
+    "owe": [],
+    "incoming": ["2026 2nd from BOS"]
+  },
+  "DAL": {
+    "own": ["2026 2nd (own)"],
+    "owe": ["2026 1st to NOP (unprotected)"],
+    "incoming": []
+  },
+  "IND": {
+    "own": ["2026 1st (own)", "2026 2nd (own)"],
+    "owe": [],
+    "incoming": []
+  },
+  "MIA": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 2nd to CHA"],
+    "incoming": []
+  },
+  "LAC": {
+    "own": ["2026 2nd (own)"],
+    "owe": ["2026 1st to OKC (top-18 protected)"],
+    "incoming": []
+  },
+  "PHX": {
+    "own": ["2026 1st (own)"],
+    "owe": [],
+    "incoming": ["2026 1st from BKN (unprotected)"]
+  },
+  "PHI": {
+    "own": ["2026 2nd (own)"],
+    "owe": ["2026 1st to WAS (top-10 protected)", "2026 2nd to TOR"],
+    "incoming": []
+  },
+  "MIL": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 2nd to PHX"],
+    "incoming": []
+  },
+  "HOU": {
+    "own": ["2026 1st (own)", "2026 2nd (own)"],
+    "owe": [],
+    "incoming": []
+  },
+  "MIN": {
+    "own": ["2026 2nd (own)"],
+    "owe": ["2026 1st to UTA (top-10 protected)"],
+    "incoming": []
+  },
+  "NYK": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 2nd to MEM (via ATL)"],
+    "incoming": ["2026 1st from DAL (via NOP)"]
+  },
+  "LAL": {
+    "own": ["2026 1st (own)"],
+    "owe": [],
+    "incoming": ["2026 2nd from DET", "2026 2nd from SAC"]
+  },
+  "DEN": {
+    "own": ["2026 1st (own)", "2026 2nd (own)"],
+    "owe": [],
+    "incoming": []
+  },
+  "GSW": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 2nd to POR"],
+    "incoming": []
+  },
+  "BOS": {
+    "own": ["2026 1st (own)"],
+    "owe": ["2026 2nd to MEM"],
+    "incoming": ["2026 1st from ATL (top-4 protected)", "2026 2nd from CHI"]
+  },
+  "CLE": {
+    "own": ["2026 1st (own)", "2026 2nd (own)"],
+    "owe": [],
+    "incoming": []
+  }
+}

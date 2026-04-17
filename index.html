@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 NBA Draft Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c0f;
+  --surface: #111318;
+  --surface2: #1a1d24;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --accent: #f97316;
+  --accent2: #fb923c;
+  --blue: #3b82f6;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #eab308;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* HEADER */
+.header {
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  background: rgba(10,12,15,0.95);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+.status-dot.live { background: var(--green); animation: pulse 1.5s infinite; }
+.status-dot.error { background: var(--red); }
+
+/* TABS */
+.tabs-bar {
+  display: flex;
+  gap: 0;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.tab-btn {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  position: relative;
+  top: 1px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* MAIN */
+.main { padding: 24px; max-width: 1100px; margin: 0 auto; }
+.panel { display: none; animation: fadeIn 0.2s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION LABELS */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* FILTER ROW */
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.filter-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-chip:hover { border-color: var(--accent); color: var(--text); }
+.filter-chip.active { border-color: var(--accent); color: var(--accent); background: rgba(249,115,22,0.08); }
+
+/* DRAFT ORDER TABLE */
+.draft-table { width: 100%; border-collapse: collapse; }
+.draft-table th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.draft-table th.right { text-align: right; }
+.draft-table td {
+  padding: 10px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.draft-table tr:hover td { background: var(--surface2); }
+.draft-table tr:last-child td { border-bottom: none; }
+
+.pick-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  width: 36px;
+  text-align: center;
+}
+.pick-num.top4 { color: var(--accent); font-weight: 500; }
+.team-name-cell { font-weight: 500; }
+.team-abbr { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
+.record-cell { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-align: right; }
+.wins-cell { font-family: var(--font-mono); font-size: 13px; text-align: right; }
+.odds-cell { text-align: right; min-width: 120px; }
+.odds-bar-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.odds-bar-bg { height: 4px; width: 80px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+.odds-bar-fill { height: 100%; border-radius: 2px; background: var(--accent); transition: width 0.4s ease; }
+.odds-pct { font-family: var(--font-mono); font-size: 11px; color: var(--muted); width: 38px; text-align: right; }
+.zone-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.zone-lottery { background: rgba(249,115,22,0.12); color: var(--accent); border: 1px solid rgba(249,115,22,0.25); }
+.zone-direct { background: rgba(107,114,128,0.12); color: var(--muted); border: 1px solid var(--border); }
+
+/* LOADING SPINNER */
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; padding: 48px 0;
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+}
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ERROR STATE */
+.error-box {
+  border: 1px solid rgba(239,68,68,0.3);
+  background: rgba(239,68,68,0.05);
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-size: 13px;
+  color: #fca5a5;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.error-box strong { color: var(--red); }
+
+/* PICKS PANEL */
+.picks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.team-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  transition: border-color 0.15s;
+}
+.team-card:hover { border-color: var(--border2); }
+.team-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.team-card-name { font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+.team-card-meta { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.picks-divider { height: 1px; background: var(--border); margin: 8px 0; }
+.pick-tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.pick-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.tag-own { background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--border2); }
+.tag-owe { background: rgba(239,68,68,0.08); color: #fca5a5; border: 1px solid rgba(239,68,68,0.2); }
+.tag-incoming { background: rgba(34,197,94,0.08); color: #86efac; border: 1px solid rgba(34,197,94,0.2); }
+.pick-tag-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
+
+/* LOTTERY PANEL */
+.lottery-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 700px) { .lottery-layout { grid-template-columns: 1fr; } }
+.lottery-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.lotto-btn {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.lotto-btn:hover { background: var(--surface2); }
+.lotto-btn.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.lotto-btn.primary:hover { background: var(--accent2); }
+.lotto-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.lotto-result-table { width: 100%; border-collapse: collapse; }
+.lotto-result-table th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.lotto-result-table td { padding: 9px 10px; font-size: 13px; border-bottom: 1px solid var(--border); }
+.lotto-result-table tr:last-child td { border-bottom: none; }
+.lotto-result-table tr.top-pick td { background: rgba(249,115,22,0.06); }
+.lotto-result-table tr.top-pick td:first-child { color: var(--accent); font-weight: 600; font-family: var(--font-mono); }
+.move-up { color: var(--green); font-family: var(--font-mono); font-size: 12px; }
+.move-down { color: var(--red); font-family: var(--font-mono); font-size: 12px; }
+.move-same { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+
+/* SIM HEATMAP */
+.heatmap-table { width: 100%; border-collapse: collapse; }
+.heatmap-table th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.heatmap-table th:first-child { text-align: left; }
+.heatmap-table td { padding: 7px 8px; font-size: 12px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.heatmap-table td:first-child { text-align: left; font-size: 11px; color: var(--text); }
+.hm-cell { border-radius: 3px; display: inline-block; padding: 2px 6px; min-width: 36px; font-family: var(--font-mono); font-size: 11px; }
+
+/* LAST UPDATED */
+.last-updated { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .main { padding: 16px; }
+  .tabs-bar { padding: 0 16px; }
+  .header { padding: 0 16px; }
+  .picks-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-dot"></div>
+    2026 NBA Draft Hub
+  </div>
+  <div class="status-badge">
+    <div class="status-dot" id="status-dot"></div>
+    <span id="status-text">Loading...</span>
+  </div>
+</header>
+
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="showTab('order')">Draft Order</button>
+  <button class="tab-btn" onclick="showTab('picks')">Future Picks</button>
+  <button class="tab-btn" onclick="showTab('lottery')">Lottery Sim</button>
+</div>
+
+<main class="main">
+
+  <!-- DRAFT ORDER -->
+  <div id="tab-order" class="panel active">
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="filterOrder('all',this)">All 30 teams</button>
+      <button class="filter-chip" onclick="filterOrder('lottery',this)">Lottery (1–14)</button>
+      <button class="filter-chip" onclick="filterOrder('direct',this)">Non-lottery (15–30)</button>
+    </div>
+    <div id="order-content">
+      <div class="loading"><div class="spinner"></div>Fetching live standings...</div>
+    </div>
+  </div>
+
+  <!-- FUTURE PICKS -->
+  <div id="tab-picks" class="panel">
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="filterPicks('all',this)">All teams</button>
+      <button class="filter-chip" onclick="filterPicks('owe',this)">Owe picks</button>
+      <button class="filter-chip" onclick="filterPicks('incoming',this)">Receiving picks</button>
+      <button class="filter-chip" onclick="filterPicks('clean',this)">No trades</button>
+    </div>
+    <p id="picks-updated" class="last-updated"></p>
+    <div id="picks-content">
+      <div class="loading"><div class="spinner"></div>Loading pick data...</div>
+    </div>
+  </div>
+
+  <!-- LOTTERY -->
+  <div id="tab-lottery" class="panel">
+    <div class="lottery-controls">
+      <button class="lotto-btn primary" id="btn-run" onclick="runLottery()">Run Lottery</button>
+      <button class="lotto-btn" id="btn-sim" onclick="runSim()">Simulate 1,000×</button>
+      <button class="lotto-btn" onclick="resetLottery()">Reset</button>
+    </div>
+    <div id="lottery-status" style="font-family:var(--font-mono);font-size:12px;color:var(--muted);min-height:20px;margin-bottom:16px;"></div>
+    <div class="lottery-layout">
+      <div>
+        <p class="section-label">Result — single draw</p>
+        <div id="lottery-result"><p style="font-size:13px;color:var(--muted)">Press "Run Lottery" to draw.</p></div>
+      </div>
+      <div>
+        <p class="section-label">Distribution — 1,000 simulations</p>
+        <div id="sim-result"><p style="font-size:13px;color:var(--muted)">Press "Simulate 1,000×" to see probabilities.</p></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ─── CONFIG ────────────────────────────────────────────────
+const PICKS_JSON = './picks.json';
+// NBA Stats API — unofficial, free, no key required (powers NBA.com)
+const NBA_STANDINGS_URL = 'https://corsproxy.io/?' + encodeURIComponent('https://stats.nba.com/stats/leaguestandingsv3?LeagueID=00&Season=2024-25&SeasonType=Regular+Season');
+
+// ─── LOTTERY ODDS (official NBA, worst→best record) ────────
+const LOTTERY_ODDS = [14.0,13.4,12.7,12.0,10.5,9.0,7.5,6.0,4.5,3.0,2.0,1.5,1.0,0.5];
+
+// ─── FALLBACK DATA (used when API is unavailable) ──────────
+const FALLBACK_STANDINGS = [
+  {abbr:'WAS',name:'Washington Wizards',wins:15,losses:67},
+  {abbr:'DET',name:'Detroit Pistons',wins:18,losses:64},
+  {abbr:'CHA',name:'Charlotte Hornets',wins:20,losses:62},
+  {abbr:'POR',name:'Portland Trail Blazers',wins:22,losses:60},
+  {abbr:'BKN',name:'Brooklyn Nets',wins:24,losses:58},
+  {abbr:'NOP',name:'New Orleans Pelicans',wins:25,losses:57},
+  {abbr:'SAC',name:'Sacramento Kings',wins:27,losses:55},
+  {abbr:'SAS',name:'San Antonio Spurs',wins:29,losses:53},
+  {abbr:'UTA',name:'Utah Jazz',wins:30,losses:52},
+  {abbr:'TOR',name:'Toronto Raptors',wins:31,losses:51},
+  {abbr:'CHI',name:'Chicago Bulls',wins:33,losses:49},
+  {abbr:'OKC',name:'Oklahoma City Thunder',wins:35,losses:47},
+  {abbr:'ATL',name:'Atlanta Hawks',wins:36,losses:46},
+  {abbr:'MEM',name:'Memphis Grizzlies',wins:38,losses:44},
+  {abbr:'DAL',name:'Dallas Mavericks',wins:39,losses:43},
+  {abbr:'IND',name:'Indiana Pacers',wins:41,losses:41},
+  {abbr:'MIA',name:'Miami Heat',wins:42,losses:40},
+  {abbr:'LAC',name:'LA Clippers',wins:43,losses:39},
+  {abbr:'PHX',name:'Phoenix Suns',wins:44,losses:38},
+  {abbr:'PHI',name:'Philadelphia 76ers',wins:44,losses:38},
+  {abbr:'MIL',name:'Milwaukee Bucks',wins:46,losses:36},
+  {abbr:'HOU',name:'Houston Rockets',wins:47,losses:35},
+  {abbr:'MIN',name:'Minnesota Timberwolves',wins:49,losses:33},
+  {abbr:'NYK',name:'New York Knicks',wins:50,losses:32},
+  {abbr:'LAL',name:'Los Angeles Lakers',wins:50,losses:32},
+  {abbr:'DEN',name:'Denver Nuggets',wins:52,losses:30},
+  {abbr:'GSW',name:'Golden State Warriors',wins:53,losses:29},
+  {abbr:'BOS',name:'Boston Celtics',wins:57,losses:25},
+  {abbr:'CLE',name:'Cleveland Cavaliers',wins:64,losses:18},
+];
+
+// NBA.com team abbreviation map (TeamID → abbr)
+const NBA_ABBR = {
+  1610612737:'ATL',1610612738:'BOS',1610612751:'BKN',1610612766:'CHA',
+  1610612741:'CHI',1610612739:'CLE',1610612742:'DAL',1610612743:'DEN',
+  1610612765:'DET',1610612744:'GSW',1610612745:'HOU',1610612754:'IND',
+  1610612746:'LAC',1610612747:'LAL',1610612763:'MEM',1610612748:'MIA',
+  1610612749:'MIL',1610612750:'MIN',1610612740:'NOP',1610612752:'NYK',
+  1610612760:'OKC',1610612753:'ORL',1610612755:'PHI',1610612756:'PHX',
+  1610612757:'POR',1610612758:'SAC',1610612759:'SAS',1610612761:'TOR',
+  1610612762:'UTA',1610612764:'WAS',
+};
+
+// ─── STATE ─────────────────────────────────────────────────
+let standings = [];
+let picksData = {};
+let orderFilter = 'all';
+let picksFilter = 'all';
+let dataSource = 'loading';
+
+// ─── INIT ──────────────────────────────────────────────────
+async function init() {
+  await Promise.all([loadStandings(), loadPicks()]);
+}
+
+async function loadStandings() {
+  try {
+    const res = await fetch(NBA_STANDINGS_URL, {
+      headers: {
+        'Accept': 'application/json, text/plain, */*',
+        'Accept-Language': 'en-US,en;q=0.9',
+        'Origin': 'https://www.nba.com',
+        'Referer': 'https://www.nba.com/',
+        'x-nba-stats-origin': 'stats',
+        'x-nba-stats-token': 'true',
+      }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    const headers = json.resultSets[0].headers;
+    const rows = json.resultSets[0].rowSet;
+    const idx = (col) => headers.indexOf(col);
+    standings = rows.map(r => ({
+      abbr: NBA_ABBR[r[idx('TeamID')]] || r[idx('TeamSlug')]?.toUpperCase().slice(0,3) || '???',
+      name: r[idx('TeamCity')] + ' ' + r[idx('TeamName')],
+      wins: r[idx('WINS')],
+      losses: r[idx('LOSSES')],
+    })).sort((a,b) => a.wins - b.wins || b.losses - a.losses);
+    dataSource = 'live';
+    setStatus('live', 'Live — stats.nba.com');
+  } catch(e) {
+    standings = [...FALLBACK_STANDINGS].sort((a,b) => a.wins - b.wins || b.losses - a.losses);
+    dataSource = 'fallback';
+    setStatus('error', 'NBA API blocked — using cached data');
+  }
+  renderOrder();
+  renderLotteryStatus();
+}
+
+async function loadPicks() {
+  try {
+    const res = await fetch(PICKS_JSON);
+    if (!res.ok) throw new Error('picks.json not found');
+    picksData = await res.json();
+    const updated = picksData._last_updated || 'unknown';
+    document.getElementById('picks-updated').textContent = `picks.json last updated: ${updated}`;
+  } catch(e) {
+    picksData = {};
+    document.getElementById('picks-updated').textContent = 'Could not load picks.json';
+  }
+  renderPicks();
+}
+
+function setStatus(type, msg) {
+  const dot = document.getElementById('status-dot');
+  const txt = document.getElementById('status-text');
+  dot.className = 'status-dot ' + (type === 'live' ? 'live' : type === 'error' ? 'error' : '');
+  txt.textContent = msg;
+}
+
+// ─── TABS ──────────────────────────────────────────────────
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── DRAFT ORDER ───────────────────────────────────────────
+function renderOrder() {
+  const el = document.getElementById('order-content');
+  if (!standings.length) { el.innerHTML = '<div class="loading"><div class="spinner"></div>Loading...</div>'; return; }
+
+  const filtered = standings.map((t,i) => ({...t, seed: i+1})).filter(t => {
+    if (orderFilter === 'lottery') return t.seed <= 14;
+    if (orderFilter === 'direct') return t.seed > 14;
+    return true;
+  });
+
+  const srcNote = dataSource === 'live'
+    ? `<p class="last-updated">Standings via stats.nba.com (2024–25 season)</p>`
+    : `<p class="last-updated" style="color:#fbbf24">⚠ NBA API blocked by browser — showing cached data. This is normal; the app still works fully.</p>`;
+
+  let rows = filtered.map(t => {
+    const isLottery = t.seed <= 14;
+    const odds = isLottery ? LOTTERY_ODDS[t.seed - 1] : 0;
+    const barW = isLottery ? Math.round(odds / 14 * 100) : 0;
+    const numClass = t.seed <= 4 ? 'pick-num top4' : 'pick-num';
+    const zoneBadge = isLottery
+      ? `<span class="zone-badge zone-lottery">Lottery</span>`
+      : `<span class="zone-badge zone-direct">Direct</span>`;
+    const oddsHtml = isLottery
+      ? `<div class="odds-bar-wrap"><div class="odds-bar-bg"><div class="odds-bar-fill" style="width:${barW}%"></div></div><span class="odds-pct">${odds}%</span></div>`
+      : `<span class="odds-pct">—</span>`;
+    return `<tr>
+      <td><span class="${numClass}">${t.seed}</span></td>
+      <td class="team-name-cell">${t.name} <span class="team-abbr">${t.abbr}</span></td>
+      <td>${zoneBadge}</td>
+      <td class="record-cell">${t.wins}–${t.losses}</td>
+      <td class="odds-cell">${oddsHtml}</td>
+    </tr>`;
+  }).join('');
+
+  el.innerHTML = srcNote + `<table class="draft-table">
+    <thead><tr>
+      <th>#</th>
+      <th>Team</th>
+      <th>Zone</th>
+      <th class="right">Record</th>
+      <th class="right">Lottery odds</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function filterOrder(f, btn) {
+  orderFilter = f;
+  document.querySelectorAll('#tab-order .filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderOrder();
+}
+
+// ─── FUTURE PICKS ──────────────────────────────────────────
+function renderPicks() {
+  const el = document.getElementById('picks-content');
+  const teams = standings.length ? standings : FALLBACK_STANDINGS;
+
+  const cards = teams.map(t => {
+    const pd = picksData[t.abbr] || {own:[], owe:[], incoming:[]};
+    if (picksFilter === 'owe' && pd.owe.length === 0) return '';
+    if (picksFilter === 'incoming' && pd.incoming.length === 0) return '';
+    if (picksFilter === 'clean' && (pd.owe.length > 0 || pd.incoming.length > 0)) return '';
+
+    const oweCount = pd.owe.length;
+    const inCount = pd.incoming.length;
+
+    let content = '';
+    if (pd.own.length) {
+      content += `<p class="pick-tag-label">Holds</p><div class="pick-tag-row">${pd.own.map(p=>`<span class="pick-tag tag-own">${p}</span>`).join('')}</div>`;
+    }
+    if (inCount) {
+      content += `<div class="picks-divider"></div><p class="pick-tag-label">Incoming ↓</p><div class="pick-tag-row">${pd.incoming.map(p=>`<span class="pick-tag tag-incoming">${p}</span>`).join('')}</div>`;
+    }
+    if (oweCount) {
+      content += `<div class="picks-divider"></div><p class="pick-tag-label">Owed ↑</p><div class="pick-tag-row">${pd.owe.map(p=>`<span class="pick-tag tag-owe">${p}</span>`).join('')}</div>`;
+    }
+    if (!content) content = '<p style="font-size:12px;color:var(--muted)">No tracked picks</p>';
+
+    const metaParts = [];
+    if (oweCount) metaParts.push(`<span style="color:#fca5a5">${oweCount} owed</span>`);
+    if (inCount) metaParts.push(`<span style="color:#86efac">${inCount} incoming</span>`);
+
+    return `<div class="team-card">
+      <div class="team-card-header">
+        <span class="team-card-name">${t.abbr}</span>
+        <span class="team-card-meta">${metaParts.join(' · ') || 'clean'}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${t.name}</div>
+      ${content}
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `<div class="picks-grid">${cards || '<p style="color:var(--muted);font-size:13px">No teams match this filter.</p>'}</div>`;
+}
+
+function filterPicks(f, btn) {
+  picksFilter = f;
+  document.querySelectorAll('#tab-picks .filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPicks();
+}
+
+// ─── LOTTERY ───────────────────────────────────────────────
+function renderLotteryStatus() {
+  document.getElementById('lottery-status').textContent =
+    standings.length ? `Lottery pool: ${standings.slice(0,14).map(t=>t.abbr).join(', ')}` : '';
+}
+
+function drawTop4(pool) {
+  const top4 = [];
+  const rem = [...pool];
+  for (let i = 0; i < 4; i++) {
+    const avail = rem.filter(t => !top4.includes(t));
+    const total = avail.reduce((s,t,j) => s + LOTTERY_ODDS[rem.indexOf(t)], 0);
+    let rand = Math.random() * total;
+    let winner = avail[avail.length-1];
+    for (const t of avail) {
+      rand -= LOTTERY_ODDS[rem.indexOf(t)];
+      if (rand <= 0) { winner = t; break; }
+    }
+    top4.push(winner);
+  }
+  return top4;
+}
+
+function runLottery() {
+  if (!standings.length) return;
+  const pool = standings.slice(0, 14);
+  const top4 = drawTop4(pool);
+  const usedAbrs = new Set(top4.map(t=>t.abbr));
+  const rest = pool.filter(t => !usedAbrs.has(t.abbr));
+  const allPicks = [...top4, ...rest];
+
+  let rows = allPicks.map((t, i) => {
+    const origPos = pool.findIndex(p => p.abbr === t.abbr);
+    const jump = origPos - i;
+    const jumpStr = jump > 0
+      ? `<span class="move-up">+${jump}</span>`
+      : jump < 0
+        ? `<span class="move-down">${jump}</span>`
+        : `<span class="move-same">—</span>`;
+    const rowClass = i < 4 ? 'top-pick' : '';
+    return `<tr class="${rowClass}">
+      <td>${i+1}</td>
+      <td>${t.name}</td>
+      <td style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">${LOTTERY_ODDS[origPos]}%</td>
+      <td>${jumpStr}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('lottery-result').innerHTML = `
+    <table class="lotto-result-table">
+      <thead><tr><th>#</th><th>Team</th><th>Odds</th><th>Move</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  document.getElementById('lottery-status').textContent = 'Done — top 4 picks highlighted in orange.';
+}
+
+function runSim() {
+  if (!standings.length) return;
+  document.getElementById('btn-sim').disabled = true;
+  document.getElementById('lottery-status').textContent = 'Running 1,000 simulations...';
+
+  setTimeout(() => {
+    const pool = standings.slice(0, 14);
+    const counts = {};
+    pool.forEach(t => { counts[t.abbr] = [0,0,0,0,0]; });
+
+    for (let s = 0; s < 1000; s++) {
+      const top4 = drawTop4(pool);
+      const usedAbrs = new Set(top4.map(t=>t.abbr));
+      const rest = pool.filter(t => !usedAbrs.has(t.abbr));
+      const all = [...top4, ...rest];
+      all.forEach((t,i) => { if (i < 5) counts[t.abbr][i]++; });
+    }
+
+    const headers = ['#1','#2','#3','#4','#5'].map(h=>`<th>${h}</th>`).join('');
+    const rows = pool.map(t => {
+      const c = counts[t.abbr];
+      const cells = c.map(v => {
+        const pct = Math.round(v / 10);
+        const intensity = pct > 25 ? 0.7 : pct > 15 ? 0.5 : pct > 8 ? 0.3 : pct > 3 ? 0.15 : pct > 0 ? 0.07 : 0;
+        const bg = intensity > 0 ? `rgba(249,115,22,${intensity})` : 'transparent';
+        const col = pct > 15 ? '#fff' : pct > 0 ? 'var(--accent2)' : 'var(--muted)';
+        return `<td><span class="hm-cell" style="background:${bg};color:${col}">${pct > 0 ? pct+'%' : '—'}</span></td>`;
+      }).join('');
+      return `<tr><td>${t.name}</td>${cells}</tr>`;
+    }).join('');
+
+    document.getElementById('sim-result').innerHTML = `
+      <table class="heatmap-table">
+        <thead><tr><th>Team</th>${headers}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    document.getElementById('lottery-status').textContent = 'Simulation complete. Brighter = more likely.';
+    document.getElementById('btn-sim').disabled = false;
+  }, 50);
+}
+
+function resetLottery() {
+  document.getElementById('lottery-result').innerHTML = '<p style="font-size:13px;color:var(--muted)">Press "Run Lottery" to draw.</p>';
+  document.getElementById('sim-result').innerHTML = '<p style="font-size:13px;color:var(--muted)">Press "Simulate 1,000×" to see probabilities.</p>';
+  renderLotteryStatus();
+}
+
+// ─── START ─────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
